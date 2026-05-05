@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proyectos · Hi Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <link rel="stylesheet" href="./proyectos-platform.css" />
+    <link rel="stylesheet" href="./hilab-theme.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="app" style="grid-template-columns: 1fr">
+      <div class="content" style="grid-template-columns: 1fr">
+        <header class="topbar" aria-label="Encabezado">
+          <div class="topbar-left">
+            <div class="welcome">
+              <p class="welcome-kicker">Gestión de proyectos</p>
+              <p class="welcome-title">Seguimiento, evidencia y firma</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <a class="btn btn-ghost" href="/dashboard">Academy</a>
+            <a class="btn btn-ghost" href="/admin" id="linkAdmin" hidden>Admin</a>
+            <button class="btn btn-secondary" type="button" id="btnLogout">Cerrar sesión</button>
+          </div>
+        </header>
+
+        <main id="main" class="main pm-wrap" style="max-width: none">
+          <div class="pm-top">
+            <div>
+              <h1 class="pm-title">Perfil y proyectos</h1>
+              <p class="pm-sub">
+                Regla de cumplimiento: una actividad cuenta como cumplida con dictamen aprobado, al menos un archivo de
+                evidencia y firma aceptada. Las actividades marcadas como N/A no entran en el porcentaje.
+              </p>
+            </div>
+          </div>
+
+          <div class="pm-tabs" role="tablist" aria-label="Secciones">
+            <button class="pm-tab is-active" type="button" role="tab" aria-selected="true" data-tab="proyectos">
+              Proyectos
+            </button>
+            <button class="pm-tab" type="button" role="tab" aria-selected="false" data-tab="nuevo" id="tabNuevo" hidden>
+              Proyecto nuevo
+            </button>
+            <button class="pm-tab" type="button" role="tab" aria-selected="false" data-tab="info">Mi info</button>
+          </div>
+
+          <section id="panelProyectos" class="pm-panel is-active glass reveal" role="tabpanel">
+            <div class="section-head">
+              <h2 class="section-title">Dashboard de proyectos</h2>
+              <p class="section-subtitle">ID, avance calculado, estatus y acceso al proyecto.</p>
+            </div>
+            <div class="pm-table-wrap">
+              <table class="pm-table" aria-label="Proyectos">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>% cumplimiento</th>
+                    <th>Estatus</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tblProyectos">
+                  <tr>
+                    <td colspan="5" class="pm-muted">Cargando…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="statusProyectos" class="pm-status" role="status" aria-live="polite"></p>
+          </section>
+
+          <section id="panelInfo" class="pm-panel glass reveal" role="tabpanel" hidden>
+            <div class="section-head">
+              <h2 class="section-title">Mi información</h2>
+              <p class="section-subtitle">Datos de contacto y empresa asociada.</p>
+            </div>
+            <div class="pm-kv glass" style="padding: 16px; border-radius: 18px; max-width: 520px">
+              <div>
+                <p class="pm-k">Email</p>
+                <p class="pm-v" id="miEmail">—</p>
+              </div>
+              <div>
+                <p class="pm-k">Empresa</p>
+                <p class="pm-v" id="miEmpresa">—</p>
+              </div>
+              <div>
+                <p class="pm-k">Giro</p>
+                <p class="pm-v" id="miGiro">—</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="panelNuevo" class="pm-panel glass reveal" role="tabpanel" hidden>
+            <div class="section-head">
+              <h2 class="section-title">Proyecto nuevo</h2>
+              <p class="section-subtitle">Crea un nuevo proyecto y continúa en su detalle para agregar módulos y actividades.</p>
+            </div>
+
+            <div id="formProyectoNuevo" class="pm-field" style="max-width: 720px">
+              <div class="pm-grid2">
+                <div class="pm-field">
+                  <label for="proyNuevoNombre">Nombre</label>
+                  <input id="proyNuevoNombre" placeholder="Ej. Proyecto ISO 17025 — Fase 2" required />
+                </div>
+
+                <div class="pm-field">
+                  <label for="proyNuevoEstatus">Estatus</label>
+                  <select id="proyNuevoEstatus">
+                    <option value="activo">activo</option>
+                    <option value="pausado">pausado</option>
+                    <option value="cerrado">cerrado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="pm-grid2">
+                <div class="pm-field">
+                  <label for="proyNuevoFechaInicio">Fecha inicio</label>
+                  <input id="proyNuevoFechaInicio" type="date" />
+                </div>
+
+                <div class="pm-field">
+                  <label for="proyNuevoEmpresa">Empresa (opcional)</label>
+                  <select id="proyNuevoEmpresa"></select>
+                </div>
+              </div>
+
+              <div style="margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+                <button class="btn btn-primary" type="button" id="btnCrearProyecto">Crear proyecto</button>
+                <p class="pm-status" id="statusNuevo" role="status" aria-live="polite" style="margin: 0"></p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="./proyectos.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cronología del proyecto · Hi Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <link rel="stylesheet" href="./proyectos-platform.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="app" style="grid-template-columns: 1fr">
+      <div class="content" style="grid-template-columns: 1fr">
+        <header class="topbar" aria-label="Encabezado">
+          <div class="topbar-left">
+            <div class="welcome">
+              <p class="welcome-kicker">Cronología</p>
+              <p class="welcome-title" id="hdrTitle">Cargando…</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <a class="btn btn-ghost" href="./proyectos.html">Volver a proyectos</a>
+            <a class="btn btn-ghost" href="/admin" id="linkAdmin" hidden>Admin</a>
+            <button class="btn btn-secondary" type="button" id="btnLogout">Cerrar sesión</button>
+          </div>
+        </header>
+
+        <main id="main" class="main pm-wrap" style="max-width: none">
+          <p class="pm-muted" id="hdrMeta"></p>
+
+          <div class="pm-actions" style="margin-top: 8px">
+            <a class="btn btn-secondary" id="btnVerTabla" href="#">Ver en tabla / informe</a>
+          </div>
+
+          <section class="section reveal">
+            <div class="section-head">
+              <h2 class="section-title">Ruta por módulos</h2>
+              <p class="section-subtitle">Selecciona un módulo y completa actividades con evidencia y firma.</p>
+            </div>
+            <div id="timeline" class="tl" aria-label="Cronología por módulos"></div>
+          </section>
+
+          <p class="pm-status" id="statusMain" role="status" aria-live="polite"></p>
+        </main>
+      </div>
+    </div>
+
+    <script src="./proyecto-cronologia.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,60 @@
+:root{
+  /* Hi-Lab.mx inspired palette */
+  --hilab-primary:#3AA6B9;
+  --hilab-primary-2:#2997AA;
+  --hilab-surface:#ffffff;
+  --hilab-surface-2:#E9F8F9;
+  --hilab-ink:#1C2125;
+  --hilab-ink-2:#091118;
+  --hilab-bg0:#061114;
+  --hilab-bg1:#091118;
+
+  /* Remap existing app tokens (dashboard.css) */
+  --bg0: var(--hilab-bg0);
+  --bg1: var(--hilab-bg1);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(220,235,255,0.72);
+  --faint: rgba(220,235,255,0.55);
+  --blue: var(--hilab-primary);
+  --blue2: var(--hilab-primary-2);
+  --stroke: rgba(58,166,185,0.22);
+  --stroke2: rgba(58,166,185,0.32);
+  --glass: rgba(255,255,255,0.055);
+  --glass2: rgba(255,255,255,0.085);
+}
+
+/* Font */
+body{
+  font-family: Roboto, Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+}
+
+/* Buttons (Nivel 1: solo piel) */
+.btn{
+  border-radius: 14px;
+  font-weight: 700;
+}
+.btn-primary{
+  background: linear-gradient(135deg, rgba(58,166,185,0.98), rgba(41,151,170,0.85));
+  border-color: rgba(58,166,185,0.35);
+  box-shadow: 0 18px 44px rgba(58,166,185,0.18);
+}
+.btn-secondary{
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(58,166,185,0.22);
+}
+.btn-ghost{
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(58,166,185,0.16);
+}
+
+/* Pills / badges */
+.pm-badge{
+  border-color: rgba(58,166,185,0.22);
+  background: rgba(58,166,185,0.08);
+}
+
+/* Tables headers slightly cleaner */
+.pm-table th{
+  color: rgba(220,235,255,0.72);
+}
+

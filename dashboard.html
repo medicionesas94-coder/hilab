@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hi Lab Academy — Plataforma premium de capacitación para laboratorios bajo ISO/IEC 17025."
+    />
+    <title>Hi Lab Academy · Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./dashboard.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="app">
+      <aside class="sidebar" aria-label="Menú lateral">
+        <div class="sidebar-top">
+          <a class="brand" href="./index.html" aria-label="Ir al inicio">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-title">Hi Lab</span>
+              <span class="brand-subtitle">Academy</span>
+            </span>
+          </a>
+
+          <button class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebarNav">
+            <span class="sidebar-toggle-lines" aria-hidden="true"></span>
+            <span class="sr-only">Contraer menú</span>
+          </button>
+        </div>
+
+        <nav id="sidebarNav" class="sidebar-nav" aria-label="Navegación del dashboard">
+          <a class="nav-item is-active" href="#contenido">
+            <span class="nav-icon" aria-hidden="true">⌁</span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a class="nav-item" href="#academia">
+            <span class="nav-icon" aria-hidden="true">⟐</span>
+            <span class="nav-label">Academia</span>
+          </a>
+          <a class="nav-item" href="./proyectos.html">
+            <span class="nav-icon" aria-hidden="true">▦</span>
+            <span class="nav-label">Proyectos</span>
+          </a>
+          <a class="nav-item" href="#cursos">
+            <span class="nav-icon" aria-hidden="true">⟡</span>
+            <span class="nav-label">Mis Cursos</span>
+          </a>
+          <a class="nav-item" href="#certificados">
+            <span class="nav-icon" aria-hidden="true">◎</span>
+            <span class="nav-label">Certificados</span>
+          </a>
+          <a class="nav-item" href="#virtual-lab">
+            <span class="nav-icon" aria-hidden="true">⌬</span>
+            <span class="nav-label">Laboratorio Virtual</span>
+          </a>
+          <a class="nav-item" href="#ia">
+            <span class="nav-icon" aria-hidden="true">⟟</span>
+            <span class="nav-label">Innovación IA</span>
+          </a>
+          <a class="nav-item" href="#calendario">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span class="nav-label">Calendario</span>
+          </a>
+          <a class="nav-item" href="#soporte">
+            <span class="nav-icon" aria-hidden="true">✶</span>
+            <span class="nav-label">Soporte</span>
+          </a>
+          <a class="nav-item" href="#perfil">
+            <span class="nav-icon" aria-hidden="true">◉</span>
+            <span class="nav-label">Perfil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="sidebar-card glass" aria-label="Estado de plataforma">
+            <p class="side-kicker">Plataforma</p>
+            <p class="side-title">Modo Premium</p>
+            <p class="side-text">Actualizaciones continuas · Seguridad · Rendimiento</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar" aria-label="Encabezado superior">
+          <div class="topbar-left">
+            <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+              <span class="mobile-lines" aria-hidden="true"></span>
+              <span class="sr-only">Abrir menú</span>
+            </button>
+            <div class="welcome">
+              <p class="welcome-kicker">Bienvenido a Hi Lab Academy</p>
+              <p class="welcome-title">Capacitación de clase mundial para laboratorios</p>
+            </div>
+          </div>
+
+          <div class="topbar-center">
+            <label class="search" aria-label="Buscar">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                id="search"
+                type="search"
+                placeholder="Buscar cursos, módulos, protocolos…"
+                autocomplete="off"
+              />
+              <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+            </label>
+          </div>
+
+          <div class="topbar-right">
+            <button class="icon-btn" type="button" aria-label="Notificaciones">
+              <span aria-hidden="true">◌</span>
+              <span class="icon-dot" aria-hidden="true"></span>
+            </button>
+            <button class="user" type="button" aria-label="Perfil de usuario">
+              <span class="avatar" aria-hidden="true"></span>
+              <span class="user-meta">
+                <span class="user-name">Usuario</span>
+                <span class="user-role">Laboratorio · Técnico</span>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <main id="contenido" class="main" aria-label="Contenido principal">
+          <section class="hero glass reveal" aria-label="Hero">
+            <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="hero-eyebrow">Hi Lab Academy · ISO/IEC 17025 · Validación · Metrología</p>
+                <h1 class="hero-title">Capacitación de Nueva Generación para Laboratorios</h1>
+                <p class="hero-subtitle">
+                  Formación técnica especializada bajo ISO/IEC 17025, validación analítica y excelencia operativa.
+                </p>
+
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="#cursos">Explorar Cursos</a>
+                  <a class="btn btn-ghost" href="#virtual-lab">Entrar al Laboratorio Virtual</a>
+                </div>
+
+                <div class="hero-signals" aria-label="Señales">
+                  <div class="signal">
+                    <span class="signal-dot" aria-hidden="true"></span>
+                    <span>Entorno seguro · Acceso privado</span>
+                  </div>
+                  <div class="signal">
+                    <span class="signal-dot signal-dot-alt" aria-hidden="true"></span>
+                    <span>Precisión científica · Documentación auditable</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-glass-stack" aria-label="Panel científico">
+                <div class="stack-card glass">
+                  <div class="stack-top">
+                    <p class="stack-kicker">Ambiente</p>
+                    <p class="stack-badge">Cinemático</p>
+                  </div>
+                  <p class="stack-title">Laboratorio Digital</p>
+                  <p class="stack-text">
+                    Visualiza flujos, equipos y decisiones técnicas en un entorno de simulación.
+                  </p>
+                  <div class="stack-pills">
+                    <span class="pill">Trazabilidad</span>
+                    <span class="pill">Control</span>
+                    <span class="pill">Calidad</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section reveal" aria-label="Métricas">
+            <div class="section-head">
+              <h2 class="section-title">Resumen</h2>
+              <p class="section-subtitle">Indicadores clave de tu avance y actividad.</p>
+            </div>
+
+            <div class="stats" role="list">
+              <article class="stat glass" role="listitem">
+                <div class="stat-icon" aria-hidden="true">⟡</div>
+                <p class="stat-label">Cursos Activos</p>
+                <p class="stat-value" data-counter="3">0</p>
+                <p class="stat-foot">En progreso</p>
+              </article>
+              <article class="stat glass" role="listitem">
+                <div class="stat-icon" aria-hidden="true">◷</div>
+                <p class="stat-label">Horas de Capacitación</p>
+                <p class="stat-value" data-counter="48">0</p>
+                <p class="stat-foot">Últimos 30 días</p>
+              </article>
+              <article class="stat glass" role="listitem">
+                <div class="stat-icon" aria-hidden="true">◎</div>
+                <p class="stat-label">Certificados Emitidos</p>
+                <p class="stat-value" data-counter="7">0</p>
+                <p class="stat-foot">Histórico</p>
+              </article>
+              <article class="stat glass" role="listitem">
+                <div class="stat-icon" aria-hidden="true">⌁</div>
+                <p class="stat-label">Progreso Global</p>
+                <p class="stat-value">
+                  <span data-counter="86">0</span><span class="stat-suffix">%</span>
+                </p>
+                <p class="stat-foot">Eficiencia</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="cursos" class="section reveal" aria-label="Cursos">
+            <div class="section-head">
+              <h2 class="section-title">Continúa tu Formación</h2>
+              <p class="section-subtitle">
+                Cursos diseñados para desempeño real bajo estándares, evidencia y precisión.
+              </p>
+            </div>
+
+            <div class="course-row" role="list">
+              <article class="course glass" role="listitem">
+                <div class="course-left">
+                  <div class="course-icon" aria-hidden="true">Δ</div>
+                  <div class="course-meta">
+                    <h3 class="course-title">Validación de Métodos Analíticos</h3>
+                    <p class="course-desc">
+                      Estrategias, criterios y documentación para validar con confianza.
+                    </p>
+                    <div class="course-tags">
+                      <span class="tag">Módulos: 8</span>
+                      <span class="tag">Duración: 6 h</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="course-right">
+                  <div class="progress" aria-label="Progreso 62%">
+                    <div class="progress-bar" style="width: 62%"></div>
+                  </div>
+                  <p class="progress-text">62% completado</p>
+                  <button class="btn btn-secondary">Continuar</button>
+                </div>
+              </article>
+
+              <article class="course glass" role="listitem">
+                <div class="course-left">
+                  <div class="course-icon" aria-hidden="true">σ</div>
+                  <div class="course-meta">
+                    <h3 class="course-title">Incertidumbre de Medición</h3>
+                    <p class="course-desc">
+                      Modela fuentes, calcula contribuciones y reporta con claridad metrológica.
+                    </p>
+                    <div class="course-tags">
+                      <span class="tag">Módulos: 6</span>
+                      <span class="tag">Duración: 4.5 h</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="course-right">
+                  <div class="progress" aria-label="Progreso 38%">
+                    <div class="progress-bar" style="width: 38%"></div>
+                  </div>
+                  <p class="progress-text">38% completado</p>
+                  <button class="btn btn-secondary">Continuar</button>
+                </div>
+              </article>
+
+              <article class="course glass" role="listitem">
+                <div class="course-left">
+                  <div class="course-icon" aria-hidden="true">◎</div>
+                  <div class="course-meta">
+                    <h3 class="course-title">Auditorías Internas ISO 17025</h3>
+                    <p class="course-desc">
+                      Planifica, ejecuta y redacta hallazgos accionables y auditables.
+                    </p>
+                    <div class="course-tags">
+                      <span class="tag">Módulos: 7</span>
+                      <span class="tag">Duración: 5 h</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="course-right">
+                  <div class="progress" aria-label="Progreso 14%">
+                    <div class="progress-bar" style="width: 14%"></div>
+                  </div>
+                  <p class="progress-text">14% completado</p>
+                  <button class="btn btn-secondary">Continuar</button>
+                </div>
+              </article>
+
+              <article class="course glass" role="listitem">
+                <div class="course-left">
+                  <div class="course-icon" aria-hidden="true">⟠</div>
+                  <div class="course-meta">
+                    <h3 class="course-title">Buenas Prácticas de Laboratorio</h3>
+                    <p class="course-desc">
+                      Orden, control, registros y hábitos que sostienen resultados confiables.
+                    </p>
+                    <div class="course-tags">
+                      <span class="tag">Módulos: 5</span>
+                      <span class="tag">Duración: 3 h</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="course-right">
+                  <div class="progress" aria-label="Progreso 0%">
+                    <div class="progress-bar" style="width: 0%"></div>
+                  </div>
+                  <p class="progress-text">0% completado</p>
+                  <button class="btn btn-secondary">Continuar</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="virtual-lab" class="section reveal" aria-label="Laboratorio Virtual">
+            <div class="section-head">
+              <h2 class="section-title">Hi Lab Virtual Lab</h2>
+              <p class="section-subtitle">
+                Simulaciones interactivas de procesos reales, equipos analíticos y escenarios técnicos.
+              </p>
+            </div>
+
+            <div class="virtual glass">
+              <div class="virtual-bg" aria-hidden="true"></div>
+              <div class="virtual-inner">
+                <div class="virtual-copy">
+                  <p class="virtual-kicker">Entorno futurista</p>
+                  <p class="virtual-title">Laboratorio Holográfico</p>
+                  <p class="virtual-text">
+                    Entrena decisiones críticas con precisión: desviaciones, controles, calibraciones y reportes.
+                  </p>
+                  <div class="virtual-actions">
+                    <button class="btn btn-primary">Entrar</button>
+                    <button class="btn btn-ghost" disabled aria-disabled="true">Próximamente</button>
+                  </div>
+                </div>
+
+                <div class="virtual-visual" aria-label="Gráficos flotantes">
+                  <div class="holo h1"></div>
+                  <div class="holo h2"></div>
+                  <div class="holo h3"></div>
+                  <div class="holo h4"></div>
+                  <div class="holo-ring"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="ia" class="section reveal" aria-label="Innovación IA">
+            <div class="section-head">
+              <h2 class="section-title">Hi Lab Intelligence</h2>
+              <p class="section-subtitle">
+                Herramientas inteligentes para acelerar aprendizaje, estandarización y calidad.
+              </p>
+            </div>
+
+            <div class="ai-grid" role="list">
+              <article class="ai-card glass" role="listitem">
+                <div class="ai-icon" aria-hidden="true">⌁</div>
+                <h3 class="ai-title">Asistente IA para dudas técnicas</h3>
+                <p class="ai-text">Respuestas claras con enfoque en evidencia y mejores prácticas.</p>
+                <button class="btn btn-secondary">Abrir</button>
+              </article>
+              <article class="ai-card glass" role="listitem">
+                <div class="ai-icon" aria-hidden="true">⟐</div>
+                <h3 class="ai-title">Generador de protocolos</h3>
+                <p class="ai-text">Plantillas premium listas para adaptar a tu sistema de calidad.</p>
+                <button class="btn btn-secondary">Abrir</button>
+              </article>
+              <article class="ai-card glass" role="listitem">
+                <div class="ai-icon" aria-hidden="true">σ</div>
+                <h3 class="ai-title">Calculadora estadística</h3>
+                <p class="ai-text">Cálculo rápido con salidas consistentes y reporte descargable.</p>
+                <button class="btn btn-secondary">Abrir</button>
+              </article>
+              <article class="ai-card glass" role="listitem">
+                <div class="ai-icon" aria-hidden="true">◎</div>
+                <h3 class="ai-title">Recomendaciones inteligentes</h3>
+                <p class="ai-text">Siguientes módulos sugeridos según tu progreso y objetivos.</p>
+                <button class="btn btn-secondary">Abrir</button>
+              </article>
+            </div>
+          </section>
+
+          <footer class="footer" aria-label="Pie de página">
+            <p class="footer-title">Hi Lab Solutions © 2026</p>
+            <p class="footer-subtitle">Innovación para laboratorios de clase mundial</p>
+          </footer>
+        </main>
+
+        <aside class="right" aria-label="Panel derecho">
+          <div class="right-inner">
+            <section class="right-card glass reveal" aria-label="Próximos eventos">
+              <div class="right-head">
+                <h3 class="right-title">Próximos Eventos</h3>
+                <span class="right-pill">7 días</span>
+              </div>
+              <ul class="right-list">
+                <li>
+                  <p class="item-title">Sesión: Control de calidad</p>
+                  <p class="item-meta">Mar · 10:00 · Online</p>
+                </li>
+                <li>
+                  <p class="item-title">Workshop: Incertidumbre</p>
+                  <p class="item-meta">Jue · 16:00 · Online</p>
+                </li>
+              </ul>
+            </section>
+
+            <section class="right-card glass reveal" aria-label="Nuevas certificaciones">
+              <div class="right-head">
+                <h3 class="right-title">Nuevas Certificaciones</h3>
+                <span class="right-pill">Actualizado</span>
+              </div>
+              <ul class="right-list">
+                <li>
+                  <p class="item-title">Auditor interno ISO/IEC 17025</p>
+                  <p class="item-meta">Disponible</p>
+                </li>
+                <li>
+                  <p class="item-title">Validación avanzada</p>
+                  <p class="item-meta">Próximamente</p>
+                </li>
+              </ul>
+            </section>
+
+            <section class="right-card glass reveal" aria-label="Noticias técnicas">
+              <div class="right-head">
+                <h3 class="right-title">Noticias Técnicas</h3>
+                <span class="right-pill">Laboratorio</span>
+              </div>
+              <ul class="right-list">
+                <li>
+                  <p class="item-title">Trazabilidad: claves para auditoría</p>
+                  <p class="item-meta">Lectura · 5 min</p>
+                </li>
+                <li>
+                  <p class="item-title">Buenas prácticas de registros</p>
+                  <p class="item-meta">Lectura · 4 min</p>
+                </li>
+              </ul>
+            </section>
+
+            <section class="right-card glass reveal" aria-label="Últimos avances">
+              <div class="right-head">
+                <h3 class="right-title">Últimos Avances</h3>
+                <span class="right-pill">I+D</span>
+              </div>
+              <div class="advance">
+                <p class="advance-title">Motor de simulación</p>
+                <p class="advance-text">
+                  Renderizado de escenarios, controles y decisiones técnicas con precisión.
+                </p>
+                <div class="advance-bar" aria-hidden="true">
+                  <div class="advance-bar-fill" style="width: 72%"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="drawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-panel glass" role="dialog" aria-label="Menú">
+        <div class="drawer-top">
+          <p class="drawer-title">Hi Lab Academy</p>
+          <button class="icon-btn" type="button" aria-label="Cerrar" data-close-drawer>×</button>
+        </div>
+        <nav class="drawer-nav" aria-label="Navegación móvil">
+          <a href="#contenido" data-close-drawer>Dashboard</a>
+          <a href="./proyectos.html" data-close-drawer>Proyectos</a>
+          <a href="#cursos" data-close-drawer>Mis Cursos</a>
+          <a href="#virtual-lab" data-close-drawer>Laboratorio Virtual</a>
+          <a href="#ia" data-close-drawer>Innovación IA</a>
+          <a href="#calendario" data-close-drawer>Calendario</a>
+          <a href="#soporte" data-close-drawer>Soporte</a>
+          <a href="#perfil" data-close-drawer>Perfil</a>
+        </nav>
+        <a class="drawer-link" href="./index.html">Volver al sitio</a>
+      </div>
+    </div>
+
+    <script src="./dashboard.js" defer></script>
+  </body>
+</html>

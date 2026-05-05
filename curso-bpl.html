@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Curso: Buenas Prácticas de Laboratorio — Hi Lab Academy."
+    />
+    <title>Buenas Prácticas de Laboratorio · Hi Lab Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg0: #050b16;
+        --bg1: #070f22;
+        --surface: rgba(255, 255, 255, 0.06);
+        --surface2: rgba(255, 255, 255, 0.09);
+        --stroke: rgba(200, 223, 255, 0.18);
+        --text: rgba(244, 249, 255, 0.92);
+        --muted: rgba(220, 235, 255, 0.72);
+        --faint: rgba(220, 235, 255, 0.55);
+        --blue: #4ea6ff;
+        --blue2: #76d4ff;
+        --silver: #d7e2f2;
+        --shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+        --shadow2: 0 10px 28px rgba(0, 0, 0, 0.38);
+        --r14: 14px;
+        --r18: 18px;
+        --r26: 26px;
+        --container: 1120px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1000px 650px at 15% 15%, rgba(78, 166, 255, 0.25), transparent 58%),
+          radial-gradient(900px 600px at 85% 30%, rgba(118, 212, 255, 0.18), transparent 60%),
+          radial-gradient(1200px 850px at 55% 95%, rgba(215, 226, 242, 0.12), transparent 62%),
+          linear-gradient(180deg, var(--bg0), var(--bg1));
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 12px;
+        top: -40px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid var(--stroke);
+        box-shadow: var(--shadow2);
+        z-index: 9999;
+      }
+      .skip-link:focus {
+        top: 12px;
+        outline: 2px solid rgba(78, 166, 255, 0.7);
+        outline-offset: 2px;
+      }
+
+      .glass {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.04)
+        );
+        border: 1px solid var(--stroke);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow2);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(5, 11, 22, 0.6);
+        border-bottom: 1px solid rgba(200, 223, 255, 0.12);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+        gap: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 240px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        background:
+          radial-gradient(
+            16px 16px at 30% 30%,
+            rgba(255, 255, 255, 0.8),
+            rgba(255, 255, 255, 0) 65%
+          ),
+          linear-gradient(135deg, rgba(78, 166, 255, 1), rgba(118, 212, 255, 0.35)),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(215, 226, 242, 0.35);
+        box-shadow:
+          0 12px 40px rgba(78, 166, 255, 0.22),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      }
+
+      .brand-text {
+        display: grid;
+        line-height: 1.05;
+        gap: 2px;
+      }
+
+      .brand-title {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-subtitle {
+        font-size: 12px;
+        color: var(--faint);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav a {
+        font-size: 14px;
+        color: var(--muted);
+        padding: 10px 10px;
+        border-radius: 12px;
+        transition: background 160ms ease, color 160ms ease;
+      }
+
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+
+      .nav a:focus-visible {
+        outline: 2px solid rgba(78, 166, 255, 0.7);
+        outline-offset: 2px;
+      }
+
+      .page {
+        padding: 28px 0 58px;
+      }
+
+      .hero {
+        position: relative;
+        border-radius: 28px;
+        overflow: hidden;
+        padding: 26px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background:
+          radial-gradient(900px 520px at 20% 20%, rgba(118, 212, 255, 0.12), transparent 60%),
+          radial-gradient(700px 420px at 85% 30%, rgba(78, 166, 255, 0.14), transparent 62%),
+          linear-gradient(180deg, rgba(7, 15, 30, 0.15), rgba(7, 15, 30, 0.55));
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: absolute;
+        inset: -220px -200px -280px -200px;
+        background-image:
+          linear-gradient(rgba(118, 212, 255, 0.1) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(118, 212, 255, 0.08) 1px, transparent 1px);
+        background-size: 58px 58px;
+        transform: rotate(-10deg);
+        opacity: 0.18;
+        mask-image: radial-gradient(
+          closest-side at 52% 45%,
+          rgba(0, 0, 0, 1),
+          rgba(0, 0, 0, 0)
+        );
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        display: grid;
+        gap: 10px;
+        max-width: 76ch;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--faint);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 10px 0 6px;
+        font-size: clamp(28px, 4vw, 44px);
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(215, 226, 242, 0.78));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      .btn-row {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        user-select: none;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease,
+          box-shadow 160ms ease;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid rgba(78, 166, 255, 0.75);
+        outline-offset: 2px;
+      }
+
+      .btn-primary {
+        background:
+          radial-gradient(
+            18px 18px at 30% 25%,
+            rgba(255, 255, 255, 0.55),
+            rgba(255, 255, 255, 0) 64%
+          ),
+          linear-gradient(135deg, rgba(78, 166, 255, 0.95), rgba(118, 212, 255, 0.35));
+        border-color: rgba(118, 212, 255, 0.25);
+        box-shadow: 0 18px 48px rgba(78, 166, 255, 0.18);
+        color: rgba(255, 255, 255, 0.96);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(200, 223, 255, 0.16);
+        color: rgba(244, 249, 255, 0.88);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(200, 223, 255, 0.18);
+        color: rgba(244, 249, 255, 0.92);
+      }
+
+      .section {
+        margin-top: 16px;
+        padding: 18px;
+        border-radius: 26px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(200, 223, 255, 0.12);
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .section-subtitle {
+        margin: 0;
+        color: var(--faint);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .progress {
+        display: grid;
+        gap: 10px;
+      }
+
+      .progress-label {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .progress-shell {
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(200, 223, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(78, 166, 255, 0.95), rgba(118, 212, 255, 0.28));
+        box-shadow: 0 0 30px rgba(78, 166, 255, 0.18);
+        transition: width 520ms cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+
+      .progress-meta {
+        margin: 0;
+        color: var(--faint);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 12px;
+      }
+
+      .module {
+        grid-column: span 4;
+        border-radius: 22px;
+        padding: 14px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .module:hover {
+        transform: translateY(-3px);
+        border-color: rgba(118, 212, 255, 0.22);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.095),
+          rgba(255, 255, 255, 0.045)
+        );
+        box-shadow: var(--shadow2), 0 18px 60px rgba(78, 166, 255, 0.08);
+      }
+
+      .module::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(520px 260px at 20% 0%, rgba(78, 166, 255, 0.12), transparent 55%);
+        opacity: 0.85;
+        pointer-events: none;
+      }
+
+      .module-top {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .module-chip {
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(200, 223, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(220, 235, 255, 0.74);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .module-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: rgba(78, 166, 255, 0.12);
+        border: 1px solid rgba(78, 166, 255, 0.18);
+        color: rgba(215, 226, 242, 0.95);
+        box-shadow: 0 18px 50px rgba(78, 166, 255, 0.12);
+      }
+
+      .module-title {
+        position: relative;
+        margin: 0;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .module-desc {
+        position: relative;
+        margin: 8px 0 12px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .module-actions {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn-small {
+        padding: 10px 12px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      .content-sim {
+        display: grid;
+        gap: 12px;
+      }
+
+      .content-title {
+        margin: 0;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        font-size: 18px;
+      }
+
+      .content-text {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .points {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .final {
+        display: grid;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .final p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding: 18px 0 28px;
+        color: var(--faint);
+        font-size: 13px;
+      }
+
+      @media (max-width: 920px) {
+        .module {
+          grid-column: span 6;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          gap: 6px;
+        }
+        .brand-subtitle {
+          display: none;
+        }
+        .module {
+          grid-column: span 12;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .module,
+        .btn,
+        .progress-bar {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header" aria-label="Encabezado">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="Volver al inicio">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">Hi Lab Academy</span>
+            <span class="brand-subtitle">División de capacitación · Hi Lab Solutions</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Menú">
+          <a href="./index.html#cursos">Cursos</a>
+          <a href="./index.html#beneficios">Beneficios</a>
+          <a href="./index.html#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="page">
+      <div class="container">
+        <section class="hero glass" aria-label="Hero del curso">
+          <div class="hero-grid" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <p class="eyebrow">Curso</p>
+            <h1>Buenas Prácticas de Laboratorio</h1>
+            <p>
+              Estándares operativos que sostienen resultados confiables: orden, control, registros,
+              limpieza, etiquetado y disciplina documental para trabajo auditable.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#modulos">Comenzar curso</a>
+              <a class="btn btn-ghost" href="./dashboard.html">Ir al dashboard</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section glass" aria-label="Progreso">
+          <div class="section-head">
+            <p class="section-title">Tu progreso</p>
+            <p class="section-subtitle"><span id="progressPct">0</span>%</p>
+          </div>
+          <div class="progress">
+            <p class="progress-label">Avance del curso</p>
+            <div class="progress-shell">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p class="progress-meta">
+              Completa módulos para habilitar tu constancia (simulación local).
+            </p>
+          </div>
+        </section>
+
+        <section id="modulos" class="section glass" aria-label="Módulos">
+          <div class="section-head">
+            <p class="section-title">Módulos</p>
+            <p class="section-subtitle">Ruta estructurada</p>
+          </div>
+
+          <div class="grid" role="list">
+            <article class="module glass" role="listitem">
+              <div class="module-top">
+                <span class="module-chip">Módulo 1</span>
+                <span class="module-icon" aria-hidden="true">⟠</span>
+              </div>
+              <h3 class="module-title">Orden y control</h3>
+              <p class="module-desc">
+                Organización de áreas, flujo de muestras, etiquetado, segregación y disciplina operativa.
+              </p>
+              <div class="module-actions">
+                <button class="btn btn-ghost btn-small" type="button" data-open-module="m1">
+                  Entrar al módulo
+                </button>
+              </div>
+            </article>
+
+            <article class="module glass" role="listitem">
+              <div class="module-top">
+                <span class="module-chip">Módulo 2</span>
+                <span class="module-icon" aria-hidden="true">◎</span>
+              </div>
+              <h3 class="module-title">Registros y trazabilidad</h3>
+              <p class="module-desc">
+                Buenas prácticas de registros: integridad, correcciones, firmas, control documental.
+              </p>
+              <div class="module-actions">
+                <button class="btn btn-ghost btn-small" type="button" data-open-module="m2">
+                  Entrar al módulo
+                </button>
+              </div>
+            </article>
+
+            <article class="module glass" role="listitem">
+              <div class="module-top">
+                <span class="module-chip">Módulo 3</span>
+                <span class="module-icon" aria-hidden="true">⌬</span>
+              </div>
+              <h3 class="module-title">Ejecución consistente</h3>
+              <p class="module-desc">
+                Preparación, verificación, limpieza y hábitos que evitan errores y reprocesos.
+              </p>
+              <div class="module-actions">
+                <button class="btn btn-ghost btn-small" type="button" data-open-module="m3">
+                  Entrar al módulo
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section glass" aria-label="Contenido simulado">
+          <div class="section-head">
+            <p class="section-title">Contenido</p>
+            <p class="section-subtitle">Simulación</p>
+          </div>
+
+          <div class="content-sim">
+            <h3 id="simTitle" class="content-title">Selecciona un módulo para comenzar</h3>
+            <p id="simText" class="content-text">
+              Haz clic en “Entrar al módulo” para visualizar contenido simulado, puntos clave y el botón
+              de finalización.
+            </p>
+            <ul id="simPoints" class="points">
+              <li>Diseño premium tipo plataforma.</li>
+              <li>Contenido de ejemplo listo para reemplazar.</li>
+              <li>Progreso simulado con barra visual.</li>
+            </ul>
+            <div class="btn-row">
+              <button id="completeBtn" class="btn btn-primary" type="button" disabled aria-disabled="true">
+                Completar módulo
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section glass" aria-label="Constancia">
+          <div class="final">
+            <p class="section-title">Constancia</p>
+            <p>Al completar todos los módulos podrás obtener tu constancia</p>
+            <div class="btn-row">
+              <button id="certificateBtn" class="btn btn-secondary" type="button" disabled aria-disabled="true">
+                Descargar constancia
+              </button>
+              <a class="btn btn-ghost" href="./index.html#contacto">Solicitar información</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer container">
+          Hi Lab Solutions © 2026 · Innovación para laboratorios de clase mundial
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const MODULES = {
+        m1: {
+          title: "Módulo 1 · Orden y control",
+          text:
+            "Diseña un entorno operativo consistente: áreas definidas, flujo de trabajo, segregación de materiales y controles visuales que reducen errores.",
+          points: [
+            "Organización de áreas: recepción, preparación, análisis, resguardo",
+            "Identificación/etiquetado y segregación (conforme/no conforme)",
+            "Flujo de muestras: cadena de custodia y control de contaminación",
+          ],
+        },
+        m2: {
+          title: "Módulo 2 · Registros y trazabilidad",
+          text:
+            "Crea registros auditables: integridad, correcciones controladas, firmas, control documental y trazabilidad de decisiones técnicas.",
+          points: [
+            "Integridad de registros: legibilidad, completitud y consistencia",
+            "Correcciones: cómo registrar cambios sin perder evidencia",
+            "Control documental: versiones, aprobaciones y acceso",
+          ],
+        },
+        m3: {
+          title: "Módulo 3 · Ejecución consistente",
+          text:
+            "Estandariza hábitos: verificación de condiciones, limpieza, preparación y controles previos para asegurar resultados confiables.",
+          points: [
+            "Listas de verificación y controles previos al análisis",
+            "Limpieza, preparación y control de materiales/reactivos",
+            "Prevención de errores: orden, pausas y doble verificación",
+          ],
+        },
+      };
+
+      const state = {
+        completed: new Set(),
+        current: null,
+        total: Object.keys(MODULES).length,
+      };
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const $all = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+      const simTitle = $("#simTitle");
+      const simText = $("#simText");
+      const simPoints = $("#simPoints");
+      const completeBtn = $("#completeBtn");
+      const progressBar = $("#progressBar");
+      const progressPct = $("#progressPct");
+      const certificateBtn = $("#certificateBtn");
+
+      function setProgress(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        progressBar.style.width = clamped + "%";
+        progressPct.textContent = String(Math.round(clamped));
+        const isDone = clamped >= 100;
+        certificateBtn.disabled = !isDone;
+        certificateBtn.setAttribute("aria-disabled", String(!isDone));
+      }
+
+      function computePct() {
+        return (state.completed.size / state.total) * 100;
+      }
+
+      function renderModule(id) {
+        const mod = MODULES[id];
+        if (!mod) return;
+        state.current = id;
+        simTitle.textContent = mod.title;
+        simText.textContent = mod.text;
+        simPoints.innerHTML = mod.points.map((p) => `<li>${p}</li>`).join("");
+        completeBtn.disabled = false;
+        completeBtn.setAttribute("aria-disabled", "false");
+        completeBtn.textContent = state.completed.has(id) ? "Módulo completado" : "Completar módulo";
+      }
+
+      function completeCurrent() {
+        if (!state.current) return;
+        state.completed.add(state.current);
+        completeBtn.textContent = "Módulo completado";
+        setProgress(computePct());
+      }
+
+      $all("[data-open-module]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-open-module");
+          renderModule(id);
+          document.querySelector(".content-sim")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      completeBtn.addEventListener("click", completeCurrent);
+
+      certificateBtn.addEventListener("click", () => {
+        if (certificateBtn.disabled) return;
+        alert("Constancia (visual): esta acción se conectará cuando el sistema esté listo.");
+      });
+
+      setProgress(0);
+    </script>
+  </body>
+</html>

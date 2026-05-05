@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hi Lab Academy — Capacitación especializada para laboratorios bajo ISO/IEC 17025."
+    />
+    <title>Hi Lab Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header" aria-label="Encabezado principal">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Hi Lab Academy - Inicio">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-title">Hi Lab Academy</span>
+            <span class="brand-subtitle">División de capacitación · Hi Lab Solutions</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+          <span class="nav-toggle-lines" aria-hidden="true"></span>
+          <span class="sr-only">Abrir menú</span>
+        </button>
+
+        <nav id="nav" class="nav" aria-label="Navegación">
+          <a href="#cursos">Cursos</a>
+          <a href="#virtual">Laboratorio Virtual</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="/proyectos.html">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+          <a class="nav-cta" href="/login">Acceder</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="hero" aria-label="Sección principal">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="grid"></div>
+          <div class="glow glow-a"></div>
+          <div class="glow glow-b"></div>
+          <div class="glow glow-c"></div>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Capacitación premium · Enfoque práctico · ISO/IEC 17025</p>
+            <h1 class="hero-title">Hi Lab Academy</h1>
+            <p class="hero-subtitle">
+              Capacitación especializada para laboratorios bajo ISO/IEC 17025
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/login" data-track="iniciar-curso">
+                Iniciar Curso
+              </a>
+              <a class="btn btn-secondary" href="/proyectos.html" data-track="proyectos">
+                Gestión de proyectos
+              </a>
+              <a class="btn btn-ghost" href="#contacto" data-track="solicitar-info">
+                Solicitar Información
+              </a>
+            </div>
+
+            <div class="hero-badges" aria-label="Atributos">
+              <div class="badge">
+                <span class="badge-icon" aria-hidden="true">⟐</span>
+                <span>Rutas guiadas</span>
+              </div>
+              <div class="badge">
+                <span class="badge-icon" aria-hidden="true">⟡</span>
+                <span>Certificación</span>
+              </div>
+              <div class="badge">
+                <span class="badge-icon" aria-hidden="true">⌬</span>
+                <span>Soporte experto</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel" aria-label="Panel informativo">
+            <div class="panel glass">
+              <div class="panel-head">
+                <div class="status-dot" aria-hidden="true"></div>
+                <p class="panel-title">Panel de aprendizaje</p>
+                <p class="panel-kicker">Modo Futuro</p>
+              </div>
+
+              <div class="panel-body">
+                <div class="metric">
+                  <p class="metric-label">Enfoque</p>
+                  <p class="metric-value">Calidad &amp; competencia técnica</p>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">Formato</p>
+                  <p class="metric-value">Interactivo · Sesiones cortas</p>
+                </div>
+                <div class="metric">
+                  <p class="metric-label">Resultados</p>
+                  <p class="metric-value">Aplicación real en laboratorio</p>
+                </div>
+              </div>
+
+              <div class="panel-foot">
+                <div class="chip">
+                  <span class="chip-dot" aria-hidden="true"></span>
+                  <span>Actualizaciones continuas</span>
+                </div>
+                <div class="chip">
+                  <span class="chip-dot chip-dot-alt" aria-hidden="true"></span>
+                  <span>Acceso privado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cursos" class="section" aria-label="Cursos destacados">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Cursos Destacados</h2>
+            <p class="section-subtitle">
+              Contenidos diseñados para elevar la competencia del personal técnico y fortalecer el
+              sistema de gestión de calidad.
+            </p>
+          </div>
+
+          <div class="cards" role="list">
+            <article class="card glass" role="listitem">
+              <div class="card-icon" aria-hidden="true">Δ</div>
+              <h3 class="card-title">Validación de Métodos Analíticos</h3>
+              <p class="card-text">
+                Diseña, ejecuta y documenta validaciones con criterios claros, trazabilidad y
+                evidencia sólida.
+              </p>
+              <a class="card-link" href="curso-validacion.html">Iniciar curso</a>
+            </article>
+
+            <article class="card glass" role="listitem">
+              <div class="card-icon" aria-hidden="true">σ</div>
+              <h3 class="card-title">Incertidumbre de Medición</h3>
+              <p class="card-text">
+                Modela fuentes, calcula contribuciones y presenta incertidumbre según buenas
+                prácticas metrológicas.
+              </p>
+              <a class="card-link" href="curso-incertidumbre.html">Iniciar curso</a>
+            </article>
+
+            <article class="card glass" role="listitem">
+              <div class="card-icon" aria-hidden="true">◎</div>
+              <h3 class="card-title">Auditorías Internas</h3>
+              <p class="card-text">
+                Planifica auditorías efectivas, redacta hallazgos útiles y mejora el desempeño del
+                sistema ISO/IEC 17025.
+              </p>
+              <a class="card-link" href="curso-auditorias.html">Iniciar curso</a>
+            </article>
+
+            <article class="card glass" role="listitem">
+              <div class="card-icon" aria-hidden="true">⟠</div>
+              <h3 class="card-title">Buenas Prácticas de Laboratorio</h3>
+              <p class="card-text">
+                Orden, control, registros y hábitos que sostienen resultados confiables día a día.
+              </p>
+              <a class="card-link" href="curso-bpl.html">Iniciar curso</a>
+            </article>
+          </div>
+
+          <div class="section-foot">
+            <div class="notice glass">
+              <p class="notice-title">¿Quieres una ruta personalizada?</p>
+              <p class="notice-text">
+                Diseñamos planes de capacitación por rol: analistas, responsables técnicos y
+                coordinadores de calidad.
+              </p>
+              <a class="btn btn-secondary" href="#contacto">Hablar con un asesor</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="virtual" class="section section-alt" aria-label="Laboratorio virtual">
+        <div class="container">
+          <div class="two-col">
+            <div>
+              <h2 class="section-title">Laboratorio Virtual Hi Lab</h2>
+              <p class="section-subtitle">
+                Plataforma interactiva para aprender validación, equipos y procesos reales de
+                laboratorio.
+              </p>
+              <div class="feature-list" role="list">
+                <div class="feature" role="listitem">
+                  <span class="feature-icon" aria-hidden="true">⌁</span>
+                  <div>
+                    <p class="feature-title">Simulaciones guiadas</p>
+                    <p class="feature-text">Flujos paso a paso con decisiones y retroalimentación.</p>
+                  </div>
+                </div>
+                <div class="feature" role="listitem">
+                  <span class="feature-icon" aria-hidden="true">⟟</span>
+                  <div>
+                    <p class="feature-title">Escenarios reales</p>
+                    <p class="feature-text">Equipos, muestras, desviaciones y trazabilidad.</p>
+                  </div>
+                </div>
+                <div class="feature" role="listitem">
+                  <span class="feature-icon" aria-hidden="true">⟡</span>
+                  <div>
+                    <p class="feature-title">Evidencia y reportes</p>
+                    <p class="feature-text">Plantillas y resultados listos para documentar.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="virtual-panel glass" aria-label="Tarjeta Próximamente">
+              <div class="virtual-top">
+                <p class="virtual-kicker">Laboratorio Virtual</p>
+                <p class="virtual-badge">Beta</p>
+              </div>
+              <p class="virtual-title">Próximamente</p>
+              <p class="virtual-text">
+                Únete a la lista de interés para recibir acceso anticipado y noticias del lanzamiento.
+              </p>
+              <a class="btn btn-primary btn-disabled" href="#contacto" aria-disabled="true">
+                Próximamente
+              </a>
+              <p class="virtual-hint">Disponible pronto · Cupo limitado</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beneficios" class="section" aria-label="Beneficios">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Beneficios</h2>
+            <p class="section-subtitle">
+              Todo lo que necesitas para aprender con claridad, practicar con intención y certificar
+              tu progreso.
+            </p>
+          </div>
+
+          <div class="benefits">
+            <div class="benefit glass">
+              <div class="benefit-icon" aria-hidden="true">⟐</div>
+              <p class="benefit-title">Acceso privado</p>
+              <p class="benefit-text">Tu contenido en un espacio seguro y exclusivo.</p>
+            </div>
+            <div class="benefit glass">
+              <div class="benefit-icon" aria-hidden="true">⟡</div>
+              <p class="benefit-title">Certificados</p>
+              <p class="benefit-text">Constancias listas para tu expediente y auditorías.</p>
+            </div>
+            <div class="benefit glass">
+              <div class="benefit-icon" aria-hidden="true">⌬</div>
+              <p class="benefit-title">Soporte experto</p>
+              <p class="benefit-text">Acompañamiento de especialistas en laboratorio.</p>
+            </div>
+            <div class="benefit glass">
+              <div class="benefit-icon" aria-hidden="true">◎</div>
+              <p class="benefit-title">Cursos interactivos</p>
+              <p class="benefit-text">Ejercicios y material descargable para aplicar de inmediato.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="section section-alt" aria-label="Contacto">
+        <div class="container">
+          <div class="two-col contact-grid">
+            <div class="contact-card glass">
+              <h2 class="section-title">Contacto</h2>
+              <p class="section-subtitle">
+                Escríbenos para recibir información, precios o una propuesta de capacitación in-house.
+              </p>
+
+              <div class="contact-actions">
+                <a
+                  class="btn btn-whatsapp"
+                  href="https://wa.me/5210000000000?text=Hola%20Hi%20Lab%20Academy%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20cursos."
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp
+                </a>
+                <div class="contact-meta">
+                  <p class="contact-meta-title">Horario recomendado</p>
+                  <p class="contact-meta-text">Lun–Vie · 9:00–18:00 (hora local)</p>
+                </div>
+              </div>
+
+              <div class="divider" aria-hidden="true"></div>
+
+              <ul class="contact-points">
+                <li><span class="dot" aria-hidden="true"></span> Respuesta en 24–48 horas hábiles</li>
+                <li><span class="dot" aria-hidden="true"></span> Atención a laboratorios y consultorías</li>
+                <li><span class="dot" aria-hidden="true"></span> Opciones: online · híbrido · presencial</li>
+              </ul>
+            </div>
+
+            <div class="form-card glass" aria-label="Formulario de correo">
+              <div class="form-head">
+                <p class="form-kicker">Correo</p>
+                <p class="form-title">Envíanos un mensaje</p>
+              </div>
+
+              <form id="contactForm" class="form" novalidate>
+                <div class="field">
+                  <label for="nombre">Nombre</label>
+                  <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+                  <p class="field-error" data-for="nombre" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                  <label for="email">Correo</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                  />
+                  <p class="field-error" data-for="email" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                  <label for="tema">Tema</label>
+                  <select id="tema" name="tema" required>
+                    <option value="" selected disabled>Selecciona una opción</option>
+                    <option value="Cursos destacados">Cursos destacados</option>
+                    <option value="Laboratorio virtual">Laboratorio virtual</option>
+                    <option value="Capacitación in-house">Capacitación in-house</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                  <p class="field-error" data-for="tema" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                  <label for="mensaje">Mensaje</label>
+                  <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="5"
+                    placeholder="Cuéntanos sobre tu laboratorio, necesidades y fechas."
+                    required
+                  ></textarea>
+                  <p class="field-error" data-for="mensaje" aria-live="polite"></p>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Enviar por correo</button>
+                  <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+                </div>
+
+                <p class="form-note">
+                  Al enviar, se abrirá tu cliente de correo con el mensaje prellenado.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Pie de página">
+      <div class="container footer-inner">
+        <p class="footer-brand">Hi Lab Academy</p>
+        <p class="footer-text">
+          Capacitación especializada para laboratorios bajo ISO/IEC 17025 · Hi Lab Solutions
+        </p>
+        <div class="footer-links">
+          <a href="#cursos">Cursos</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Volver arriba" hidden>↑</button>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
